@@ -1,0 +1,16 @@
+# Secrets and runtime state: never commit
+.env
+config/.env
+config/stake.json
+data/
+logs/
+*.session
+*.session-journal
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.DS_Store

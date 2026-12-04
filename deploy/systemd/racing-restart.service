@@ -1,0 +1,6 @@
+[Unit]
+Description=Daily restart of racing service to refresh Betfair session
+
+[Service]
+Type=oneshot
+ExecStart=/bin/systemctl restart racing.service

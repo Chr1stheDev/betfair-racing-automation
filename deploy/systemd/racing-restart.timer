@@ -1,0 +1,9 @@
+[Unit]
+Description=Restart racing daily at 04:00 UTC
+
+[Timer]
+OnCalendar=*-*-* 04:00:00
+Unit=racing-restart.service
+
+[Install]
+WantedBy=timers.target

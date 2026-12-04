@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily racing report (Telegram)
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/root/racing-automation
+Environment=PYTHONPATH=/root/racing-automation
+ExecStart=/root/racing-automation/.venv/bin/python scripts/daily_report.py --send

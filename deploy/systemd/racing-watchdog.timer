@@ -1,0 +1,10 @@
+[Unit]
+Description=Run racing watchdog every 3 minutes
+
+[Timer]
+OnCalendar=*:0/3
+Persistent=true
+Unit=racing-watchdog.service
+
+[Install]
+WantedBy=timers.target

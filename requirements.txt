@@ -1,0 +1,17 @@
+betfairlightweight==2.23.2
+certifi==2026.4.22
+charset-normalizer==3.4.7
+idna==3.13
+iniconfig==2.3.0
+packaging==26.2
+pluggy==1.6.0
+pyaes==1.6.1
+pyasn1==0.6.3
+Pygments==2.20.0
+pytest==9.0.3
+python-dotenv==1.2.2
+RapidFuzz==3.14.5
+requests==2.32.5
+rsa==4.9.1
+Telethon==1.43.2
+urllib3==2.6.3

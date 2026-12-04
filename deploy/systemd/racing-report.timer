@@ -1,0 +1,10 @@
+[Unit]
+Description=Send the daily racing report at 20:30 UTC
+
+[Timer]
+OnCalendar=*-*-* 20:30:00
+Persistent=true
+Unit=racing-report.service
+
+[Install]
+WantedBy=timers.target

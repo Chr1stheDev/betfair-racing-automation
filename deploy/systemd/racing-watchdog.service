@@ -1,0 +1,8 @@
+[Unit]
+Description=Racing daemon watchdog check
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/root/racing-automation
+ExecStart=/root/racing-automation/.venv/bin/python /root/racing-automation/scripts/watchdog.py

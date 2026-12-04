@@ -1,0 +1,21 @@
+[Unit]
+Description=Tipstrr-to-Betfair racing automation daemon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/racing-automation
+Environment=PYTHONPATH=/root/racing-automation
+ExecStart=/root/racing-automation/.venv/bin/python -m src.listener
+Restart=always
+RestartSec=10
+KillSignal=SIGINT
+TimeoutStopSec=30
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=racing
+
+[Install]
+WantedBy=multi-user.target
