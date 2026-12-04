@@ -4,6 +4,10 @@ A production daemon that turns horse racing tip alerts into Betfair Exchange bet
 
 It listens to a tipping service's alert bot on Telegram, parses every alert, finds the same race and runner on Betfair Exchange, and places a Betfair Starting Price (BSP) bet. Everything is logged, deduplicated and monitored, so it can run for months on a small Linux server without anyone watching it.
 
+![Demo: the pipeline on the sample alerts, then the test suite](docs/demo.gif)
+
+*Real output of `python demo.py` and the test suite. No account needed.*
+
 This is a portfolio mirror of a real client project that has been running in production since 2026. All credentials, account IDs, server details and client data are removed. Tipster names in the test fixtures are fictional.
 
 ## What it does
@@ -72,6 +76,14 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+### See it work (no accounts needed)
+
+```bash
+python demo.py
+```
+
+`demo.py` parses the sample alerts with the real parser and runs the real orchestrator against a small fake exchange. It shows the decision for each alert. Nothing is sent anywhere.
+
 ### Run the tests (no accounts needed)
 
 ```bash
@@ -103,6 +115,7 @@ systemctl enable --now racing.service racing-watchdog.timer racing-report.timer 
 ## Project layout
 
 ```
+demo.py              the pipeline on the sample alerts, against a fake exchange
 src/                 the daemon
 src/scripts/         smoke tests, history replay, CSV migrations, milestone verification
 scripts/             daily report, watchdog, bet verification, re-login check
